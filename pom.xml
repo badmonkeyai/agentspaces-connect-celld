@@ -17,7 +17,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>ai.badmonkey.agentspaces</groupId>
   <artifactId>agentspaces-connect-celld</artifactId>
-  <version>0.7.0</version>
+  <version>0.8.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>AgentSpaces Connect :: celld</name>
   <description>
@@ -69,7 +69,7 @@
     <maven.compiler.release>${java.version}</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <agentspaces.version>0.7.0</agentspaces.version>
+    <agentspaces.version>0.8.0-SNAPSHOT</agentspaces.version>
     <jackson.version>2.21.7</jackson.version>
     <slf4j.version>2.0.17</slf4j.version>
     <junit.version>5.13.4</junit.version>
@@ -260,6 +260,21 @@
     </plugins>
   </build>
   <profiles>
+    <!-- Measured tests (srad/feature-measurements.md): the helper joins the test classpath only where the
+         workspace's measurements store sits above this repository; a clone elsewhere builds as before,
+         without agentspaces-test-measure. -Pmeasure turns it on anywhere. -->
+    <profile>
+      <id>measure</id>
+      <activation><file><exists>${project.basedir}/../measurements/fm.json</exists></file></activation>
+      <dependencies>
+        <dependency>
+          <groupId>ai.badmonkey.agentspaces</groupId>
+          <artifactId>agentspaces-test-measure</artifactId>
+          <version>${agentspaces.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
     <!-- Maven Central publication, the same shape as the sibling projects. -->
     <profile>
       <id>central-publish</id>
