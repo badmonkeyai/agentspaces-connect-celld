@@ -211,9 +211,9 @@ to see the connector's log; without one it logs nothing.
 ```
 mvn -q clean package
 mvn -q dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/lib
-java -cp 'target/agentspaces-connect-celld-0.6.0.jar:target/lib/*' \
+java -cp 'target/agentspaces-connect-celld-0.8.0.jar:target/lib/*' \
      ai.badmonkey.agentspaces.connect.celld.CelldConnector fleet.yaml               # manifest = the file's celld: subtree
-java -cp 'target/agentspaces-connect-celld-0.6.0.jar:target/lib/*' \
+java -cp 'target/agentspaces-connect-celld-0.8.0.jar:target/lib/*' \
      ai.badmonkey.agentspaces.connect.celld.CelldConnector fleet.yaml manifest.yaml
 ```
 
