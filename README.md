@@ -1,6 +1,6 @@
 # agentspaces-connect-celld
 
-The Java connector that brings a celld or Workers deployment into an AgentSpaces fleet. It
+The Java connector that brings a celld or Workers deployment into a fleet of AgentSpaces, Bad Monkey AI's open-source peer-to-peer coordination framework for AI agents and services. It
 publishes the deployment's routes as AssetCards, so any agent in the fleet can discover them, query
 them, and invoke them through a space. An operator lists the Worker routes to share in a manifest,
 and the connector turns each route group into a `workers://` AssetCard on
@@ -13,8 +13,7 @@ it calls the deployment. The connector runs beside the deployment and applies th
 route-group mapping that `@agentspaces/workers` applies inside one, so a team can open an existing
 deployment to the fleet without changing its code or its bindings.
 
-**Architecture position.** Gateways and served interfaces. The connector joins the fleet as a
-non-agent member that the other members see as a set of assets. It sits between the fleet and
+The connector joins the fleet as a non-agent member that the other members see as a set of assets. It sits between the fleet and
 the deployment's HTTPS interface, holds the deployment's address and credential on its own host,
 and answers each query and invocation with a signed result through the data-query and
 asset-invoke protocols of `agentspaces-connect-core`.
@@ -25,12 +24,12 @@ asset-invoke protocols of `agentspaces-connect-core`.
 <dependency>
   <groupId>ai.badmonkey.agentspaces</groupId>
   <artifactId>agentspaces-connect-celld</artifactId>
-  <version>0.6.0</version>
+  <version>0.8.0</version>
 </dependency>
 ```
 
 It brings `agentspaces-connect-core` (the SPI and the protocols) and `agentspaces-runtime` (the
-plain-Java peer from a fleet file), both 0.6.0, plus Jackson for the manifest and the JSON bodies.
+plain-Java peer from a fleet file), both 0.8.0, plus Jackson for the manifest and the JSON bodies.
 Java 21. The jar's main class is `CelldConnector`.
 
 ## What you can build with it
@@ -83,7 +82,7 @@ const host = await connect({
 ```
 
 To let pages dial the connector directly, give its fleet file a WebSocket listener with the page's
-origin on the allowlist, and put `agentspaces-transport-http` 0.6.0 beside the connector (as a
+origin on the allowlist, and put `agentspaces-transport-http` 0.8.0 beside the connector (as a
 dependency of the application that runs it, or added to this project's `pom.xml` before
 `copy-dependencies`). The connector does not bring that module on its own, and without it the
 listener does not start.
@@ -560,6 +559,12 @@ mvn -Pcentral-publish clean deploy
 until you publish it there. CI runs the same profile unsigned on every push,
 so a javadoc or packaging problem fails a pull request before it can fail a
 release.
+
+## Where to read next
+
+- [Connector cells and celld, in the developer guide](https://badmonkey.ai/agentspaces/developer-guide-gateways.html#gw-cells): asset operations and the cells this connector publishes.
+- [Workers cells in the TypeScript guide](https://badmonkey.ai/agentspaces/typescript-guide.html#workers): the Cloudflare Workers side of a celld deployment.
+- [The AgentSpaces packages map](https://badmonkey.ai/agentspaces/packages.html): every open package on one page, by layer and language, with its guides and repository.
 
 ## Contributing and security
 
